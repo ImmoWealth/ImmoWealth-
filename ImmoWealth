@@ -1,0 +1,399 @@
+{% comment %} ImmoWealth - Landing Page Shopify Compatible {% endcomment %}
+
+<style>
+.iw-root { font-family: 'Georgia', serif; background: #0a0a0f; color: #f5f0e8; margin: 0; padding: 0; }
+.iw-root * { box-sizing: border-box; }
+
+/* NAV */
+.iw-nav { background: rgba(10,10,15,0.97); border-bottom: 1px solid rgba(201,168,76,0.2); padding: 1rem 2rem; display: flex; justify-content: space-between; align-items: center; position: sticky; top: 0; z-index: 99; }
+.iw-logo { font-size: 1.5rem; font-weight: 700; color: #c9a84c; letter-spacing: 0.05em; text-decoration: none; }
+.iw-logo span { color: #f5f0e8; }
+.iw-nav-links { display: flex; gap: 2rem; list-style: none; margin: 0; padding: 0; }
+.iw-nav-links a { color: #909090; text-decoration: none; font-size: 0.85rem; letter-spacing: 0.08em; text-transform: uppercase; font-family: sans-serif; transition: color 0.3s; }
+.iw-nav-links a:hover { color: #c9a84c; }
+
+/* HERO */
+.iw-hero { background: linear-gradient(180deg, #0a0a0f 0%, #111118 100%); padding: 6rem 2rem 5rem; text-align: center; position: relative; overflow: hidden; }
+.iw-hero-bg { position: absolute; inset: 0; background: radial-gradient(ellipse 70% 50% at 50% 40%, rgba(201,168,76,0.07) 0%, transparent 70%); pointer-events: none; }
+.iw-hero-grid { position: absolute; inset: 0; background-image: linear-gradient(rgba(201,168,76,0.03) 1px, transparent 1px), linear-gradient(90deg, rgba(201,168,76,0.03) 1px, transparent 1px); background-size: 60px 60px; pointer-events: none; }
+.iw-badge { display: inline-block; border: 1px solid rgba(201,168,76,0.4); padding: 0.4rem 1.2rem; font-size: 0.75rem; letter-spacing: 0.15em; text-transform: uppercase; color: #c9a84c; margin-bottom: 2rem; font-family: sans-serif; }
+.iw-hero-title { font-size: clamp(2.5rem, 6vw, 5rem); font-weight: 300; line-height: 1.1; margin-bottom: 1.5rem; color: #f5f0e8; }
+.iw-hero-title em { color: #c9a84c; font-style: italic; }
+.iw-hero-sub { font-size: 1.05rem; color: #909090; max-width: 580px; margin: 0 auto 2.5rem; line-height: 1.7; font-family: sans-serif; font-weight: 300; }
+.iw-btn-gold { background: linear-gradient(135deg, #8b6914, #c9a84c, #e8c97a); color: #0a0a0f; border: none; padding: 1rem 2.5rem; font-family: sans-serif; font-size: 0.9rem; font-weight: 700; letter-spacing: 0.08em; cursor: pointer; text-decoration: none; display: inline-block; transition: box-shadow 0.3s, transform 0.3s; }
+.iw-btn-gold:hover { box-shadow: 0 15px 50px rgba(201,168,76,0.35); transform: translateY(-2px); color: #0a0a0f; }
+.iw-btn-outline { background: transparent; color: #c9a84c; border: 1px solid rgba(201,168,76,0.5); padding: 1rem 2.5rem; font-family: sans-serif; font-size: 0.9rem; font-weight: 500; letter-spacing: 0.08em; cursor: pointer; text-decoration: none; display: inline-block; transition: all 0.3s; margin-left: 1rem; }
+.iw-btn-outline:hover { background: rgba(201,168,76,0.1); color: #c9a84c; }
+.iw-hero-stats { display: flex; justify-content: center; gap: 3rem; margin-top: 4rem; padding-top: 3rem; border-top: 1px solid rgba(201,168,76,0.1); flex-wrap: wrap; }
+.iw-stat-num { display: block; font-size: 2.5rem; font-weight: 700; color: #c9a84c; line-height: 1; }
+.iw-stat-label { display: block; font-size: 0.75rem; color: #909090; letter-spacing: 0.1em; text-transform: uppercase; margin-top: 0.3rem; font-family: sans-serif; }
+
+/* WHY */
+.iw-why { background: #111118; padding: 6rem 2rem; }
+.iw-section-label { font-size: 0.7rem; letter-spacing: 0.2em; text-transform: uppercase; color: #c9a84c; margin-bottom: 1rem; font-family: sans-serif; }
+.iw-section-title { font-size: clamp(1.8rem, 3.5vw, 3rem); font-weight: 300; line-height: 1.15; margin-bottom: 1.5rem; color: #f5f0e8; }
+.iw-section-title em { color: #c9a84c; font-style: italic; }
+.iw-why-inner { max-width: 1100px; margin: 0 auto; display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: start; }
+.iw-why-text p { color: #909090; line-height: 1.8; font-family: sans-serif; font-weight: 300; margin-bottom: 1.2rem; font-size: 0.95rem; }
+.iw-feature { display: flex; gap: 1rem; padding: 1.2rem; border: 1px solid rgba(201,168,76,0.1); background: rgba(201,168,76,0.02); margin-bottom: 1rem; transition: border-color 0.3s; }
+.iw-feature:hover { border-color: rgba(201,168,76,0.3); }
+.iw-feature-icon { width: 38px; height: 38px; background: rgba(201,168,76,0.1); display: flex; align-items: center; justify-content: center; font-size: 1.1rem; flex-shrink: 0; }
+.iw-feature-title { font-weight: 600; margin-bottom: 0.2rem; font-size: 0.9rem; font-family: sans-serif; color: #f5f0e8; }
+.iw-feature-desc { font-size: 0.82rem; color: #909090; line-height: 1.5; font-family: sans-serif; }
+
+/* BOOKS */
+.iw-books { background: #0a0a0f; padding: 6rem 2rem; }
+.iw-books-header { text-align: center; max-width: 600px; margin: 0 auto 4rem; }
+.iw-books-grid { max-width: 1100px; margin: 0 auto; display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; align-items: end; }
+.iw-card { background: #1a1a26; border: 1px solid rgba(201,168,76,0.15); padding: 2rem 1.8rem; position: relative; overflow: hidden; transition: transform 0.4s, box-shadow 0.4s; }
+.iw-card:hover { transform: translateY(-6px); box-shadow: 0 25px 70px rgba(0,0,0,0.5); }
+.iw-card-featured { border-color: #c9a84c; background: linear-gradient(180deg, rgba(201,168,76,0.07) 0%, #1a1a26 30%); padding-top: 3.5rem; }
+.iw-card-badge { position: absolute; top: 0; left: 50%; transform: translateX(-50%); background: linear-gradient(135deg, #8b6914, #c9a84c); color: #0a0a0f; font-size: 0.7rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; padding: 0.35rem 1.2rem; white-space: nowrap; font-family: sans-serif; }
+.iw-card-tier { font-size: 0.7rem; letter-spacing: 0.2em; text-transform: uppercase; color: #c9a84c; margin-bottom: 0.8rem; font-family: sans-serif; }
+.iw-card-title { font-size: 1.7rem; font-weight: 600; line-height: 1.2; margin-bottom: 0.5rem; color: #f5f0e8; }
+.iw-card-sub { font-size: 0.82rem; color: #909090; margin-bottom: 1.5rem; line-height: 1.5; font-family: sans-serif; }
+.iw-card-features { list-style: none; margin: 0 0 2rem; padding: 0; }
+.iw-card-features li { font-size: 0.82rem; color: #909090; padding: 0.4rem 0; border-bottom: 1px solid rgba(255,255,255,0.04); display: flex; align-items: center; gap: 0.6rem; font-family: sans-serif; }
+.iw-card-features li::before { content: ''; width: 14px; height: 1px; background: #c9a84c; flex-shrink: 0; }
+.iw-price-old { font-size: 0.85rem; color: #606070; text-decoration: line-through; display: block; margin-bottom: 0.2rem; font-family: sans-serif; }
+.iw-price { font-size: 3rem; font-weight: 700; color: #c9a84c; line-height: 1; margin-bottom: 1.5rem; display: block; }
+.iw-card-cta-gold { display: block; width: 100%; padding: 0.9rem; font-family: sans-serif; font-size: 0.82rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; cursor: pointer; text-align: center; text-decoration: none; background: linear-gradient(135deg, #8b6914, #c9a84c); color: #0a0a0f; border: none; transition: box-shadow 0.3s; }
+.iw-card-cta-gold:hover { box-shadow: 0 10px 30px rgba(201,168,76,0.4); color: #0a0a0f; }
+.iw-card-cta-outline { display: block; width: 100%; padding: 0.9rem; font-family: sans-serif; font-size: 0.82rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; cursor: pointer; text-align: center; text-decoration: none; background: transparent; color: #c9a84c; border: 1px solid rgba(201,168,76,0.4); transition: background 0.3s; }
+.iw-card-cta-outline:hover { background: rgba(201,168,76,0.1); color: #c9a84c; }
+
+/* PACK */
+.iw-pack { background: #0a0a0f; padding: 2rem 2rem 6rem; }
+.iw-pack-inner { max-width: 900px; margin: 0 auto; background: linear-gradient(135deg, rgba(201,168,76,0.07) 0%, rgba(10,10,15,0) 60%); border: 1px solid rgba(201,168,76,0.4); padding: 3.5rem; display: grid; grid-template-columns: 1fr auto; gap: 3rem; align-items: center; }
+.iw-pack-label { font-size: 0.7rem; letter-spacing: 0.2em; text-transform: uppercase; color: #c9a84c; margin-bottom: 0.8rem; font-family: sans-serif; }
+.iw-pack-title { font-size: 2.2rem; font-weight: 600; margin-bottom: 1rem; color: #f5f0e8; }
+.iw-pack-desc { color: #909090; font-size: 0.9rem; line-height: 1.7; margin-bottom: 1.5rem; font-family: sans-serif; }
+.iw-pack-items { display: flex; gap: 1.2rem; flex-wrap: wrap; }
+.iw-pack-item { font-size: 0.82rem; color: #f5f0e8; font-family: sans-serif; }
+.iw-pack-item::before { content: '✦ '; color: #c9a84c; }
+.iw-pack-price-block { text-align: center; min-width: 180px; }
+.iw-pack-was { font-size: 0.85rem; color: #606070; text-decoration: line-through; margin-bottom: 0.5rem; font-family: sans-serif; }
+.iw-pack-saving { background: #e94560; color: white; font-size: 0.72rem; font-weight: 700; padding: 0.2rem 0.8rem; display: inline-block; margin-bottom: 1rem; letter-spacing: 0.05em; font-family: sans-serif; }
+.iw-pack-price { font-size: 3.5rem; font-weight: 700; color: #c9a84c; line-height: 1; margin-bottom: 1.5rem; display: block; }
+
+/* GUARANTEE */
+.iw-guarantee { background: #111118; padding: 5rem 2rem; text-align: center; }
+.iw-guarantee-inner { max-width: 550px; margin: 0 auto; }
+.iw-guarantee-icon { width: 90px; height: 90px; border: 2px solid #c9a84c; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 2.2rem; margin: 0 auto 1.8rem; }
+.iw-guarantee-title { font-size: 1.8rem; font-weight: 600; margin-bottom: 1rem; color: #f5f0e8; }
+.iw-guarantee-text { color: #909090; line-height: 1.8; font-family: sans-serif; font-size: 0.92rem; }
+
+/* FAQ */
+.iw-faq { background: #0a0a0f; padding: 6rem 2rem; }
+.iw-faq-inner { max-width: 750px; margin: 0 auto; }
+.iw-faq-header { text-align: center; margin-bottom: 3.5rem; }
+.iw-faq-item { border-bottom: 1px solid rgba(201,168,76,0.1); }
+.iw-faq-q { width: 100%; background: none; border: none; color: #f5f0e8; font-family: sans-serif; font-size: 0.95rem; font-weight: 500; text-align: left; padding: 1.3rem 0; cursor: pointer; display: flex; justify-content: space-between; align-items: center; gap: 1rem; }
+.iw-faq-q:hover { color: #c9a84c; }
+.iw-faq-icon { color: #c9a84c; font-size: 1.3rem; flex-shrink: 0; transition: transform 0.3s; }
+.iw-faq-a { max-height: 0; overflow: hidden; transition: max-height 0.4s ease; color: #909090; font-size: 0.88rem; line-height: 1.8; font-family: sans-serif; }
+.iw-faq-a-inner { padding-bottom: 1.2rem; }
+.iw-faq-item.open .iw-faq-icon { transform: rotate(45deg); }
+.iw-faq-item.open .iw-faq-a { max-height: 200px; }
+
+/* FOOTER CTA */
+.iw-footer-cta { background: linear-gradient(180deg, #0a0a0f 0%, #050508 100%); padding: 6rem 2rem; text-align: center; position: relative; overflow: hidden; }
+.iw-footer-cta::before { content: ''; position: absolute; top: -100px; left: 50%; transform: translateX(-50%); width: 500px; height: 500px; background: radial-gradient(circle, rgba(201,168,76,0.07) 0%, transparent 70%); pointer-events: none; }
+.iw-footer-cta .iw-section-title { font-size: clamp(2rem, 4.5vw, 3.5rem); margin-bottom: 1.2rem; position: relative; }
+.iw-footer-cta p { color: #909090; font-family: sans-serif; margin-bottom: 2.5rem; position: relative; }
+
+/* FOOTER */
+.iw-footer { padding: 1.8rem 2rem; border-top: 1px solid rgba(201,168,76,0.1); display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem; background: #0a0a0f; }
+.iw-footer-copy { font-size: 0.78rem; color: #606070; font-family: sans-serif; }
+.iw-footer-links { display: flex; gap: 1.5rem; }
+.iw-footer-links a { color: #606070; text-decoration: none; font-size: 0.78rem; font-family: sans-serif; }
+.iw-footer-links a:hover { color: #c9a84c; }
+
+/* RESPONSIVE */
+@media (max-width: 768px) {
+  .iw-why-inner { grid-template-columns: 1fr; gap: 2.5rem; }
+  .iw-books-grid { grid-template-columns: 1fr; }
+  .iw-pack-inner { grid-template-columns: 1fr; }
+  .iw-pack-price-block { text-align: left; }
+  .iw-nav-links { display: none; }
+  .iw-hero-stats { gap: 1.5rem; }
+  .iw-btn-outline { margin-left: 0; margin-top: 0.8rem; }
+}
+</style>
+
+<div class="iw-root">
+
+  <!-- NAV -->
+
+  <nav class="iw-nav">
+    <a href="#" class="iw-logo">Immo<span>Wealth</span></a>
+    <ul class="iw-nav-links">
+      <li><a href="#iw-books">Nos Livres</a></li>
+      <li><a href="#iw-why">Pourquoi Nous</a></li>
+      <li><a href="#iw-faq">FAQ</a></li>
+      <li><a href="#iw-books">Acheter</a></li>
+    </ul>
+  </nav>
+
+  <!-- HERO -->
+
+  <section class="iw-hero">
+    <div class="iw-hero-bg"></div>
+    <div class="iw-hero-grid"></div>
+    <div style="position:relative; z-index:1; max-width:850px; margin:0 auto;">
+      <div class="iw-badge">✦ La méthode complète pour investir dans l'immobilier ✦</div>
+      <h1 class="iw-hero-title">
+        Construisez votre<br>
+        <em>fortune immobilière</em><br>
+        de zéro
+      </h1>
+      <p class="iw-hero-sub">
+        3 guides exclusifs pour maîtriser l'investissement immobilier — du débutant complet au stratège patrimonial. Cashflow, fiscalité, financement, liberté financière.
+      </p>
+      <a href="#iw-books" class="iw-btn-gold">Découvrir les guides →</a>
+      <a href="#iw-why" class="iw-btn-outline">En savoir plus</a>
+      <div class="iw-hero-stats">
+        <div class="iw-stat-item">
+          <span class="iw-stat-num">3</span>
+          <span class="iw-stat-label">Niveaux</span>
+        </div>
+        <div class="iw-stat-item">
+          <span class="iw-stat-num">130+</span>
+          <span class="iw-stat-label">Pages de contenu</span>
+        </div>
+        <div class="iw-stat-item">
+          <span class="iw-stat-num">50+</span>
+          <span class="iw-stat-label">Stratégies</span>
+        </div>
+        <div class="iw-stat-item">
+          <span class="iw-stat-num">100%</span>
+          <span class="iw-stat-label">Actionnable</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- WHY -->
+
+  <section class="iw-why" id="iw-why">
+    <div class="iw-why-inner">
+      <div class="iw-why-text">
+        <p class="iw-section-label">Pourquoi ces guides</p>
+        <h2 class="iw-section-title">L'immobilier, la voie <em>la plus éprouvée</em> vers la liberté</h2>
+        <p>60% des millionnaires français ont bâti leur fortune grâce à l'immobilier. Ce n'est pas un hasard — c'est une méthode reproductible, accessible à quiconque est prêt à apprendre.</p>
+        <p>Ces guides condensent les stratégies des meilleurs investisseurs immobiliers en contenu clair, structuré et immédiatement applicable — peu importe votre niveau de départ.</p>
+        <a href="#iw-books" class="iw-btn-gold" style="margin-top:1.5rem;">Voir les guides →</a>
+      </div>
+      <div class="iw-why-features">
+        <div class="iw-feature">
+          <div class="iw-feature-icon">📊</div>
+          <div>
+            <div class="iw-feature-title">Exemples chiffrés réels</div>
+            <div class="iw-feature-desc">Chaque stratégie illustrée avec des calculs concrets et des simulations financières complètes.</div>
+          </div>
+        </div>
+        <div class="iw-feature">
+          <div class="iw-feature-icon">⚖️</div>
+          <div>
+            <div class="iw-feature-title">Fiscalité optimisée</div>
+            <div class="iw-feature-desc">LMNP, SCI, déficit foncier — tous les régimes expliqués simplement pour payer moins d'impôts.</div>
+          </div>
+        </div>
+        <div class="iw-feature">
+          <div class="iw-feature-icon">🏦</div>
+          <div>
+            <div class="iw-feature-title">Financement bancaire</div>
+            <div class="iw-feature-desc">Comment obtenir le meilleur crédit et utiliser l'effet de levier à votre avantage.</div>
+          </div>
+        </div>
+        <div class="iw-feature">
+          <div class="iw-feature-icon">🎯</div>
+          <div>
+            <div class="iw-feature-title">Plans d'action concrets</div>
+            <div class="iw-feature-desc">Chaque guide se termine par une feuille de route claire et applicable immédiatement.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- BOOKS -->
+
+  <section class="iw-books" id="iw-books">
+    <div class="iw-books-header">
+      <p class="iw-section-label">Notre collection</p>
+      <h2 class="iw-section-title">Trois niveaux,<br><em>une seule destination</em></h2>
+    </div>
+    <div class="iw-books-grid">
+
+```
+  <!-- Livre 1 -->
+  <div class="iw-card">
+    <div class="iw-card-tier">Niveau Débutant</div>
+    <h3 class="iw-card-title">Les Bases</h3>
+    <p class="iw-card-sub">Le guide essentiel pour comprendre l'investissement immobilier et franchir le premier pas.</p>
+    <ul class="iw-card-features">
+      <li>6 chapitres fondamentaux</li>
+      <li>Vocabulaire complet</li>
+      <li>Calcul du rendement</li>
+      <li>Types d'investissement</li>
+      <li>Plan d'action 12 mois</li>
+    </ul>
+    <span class="iw-price-old">14,99€</span>
+    <span class="iw-price">9,99€</span>
+    <a href="#" class="iw-card-cta-outline">Acheter ce guide →</a>
+  </div>
+
+  <!-- Livre 2 FEATURED -->
+  <div class="iw-card iw-card-featured">
+    <div class="iw-card-badge">⭐ Le Plus Populaire</div>
+    <div class="iw-card-tier">Niveau Intermédiaire</div>
+    <h3 class="iw-card-title">Guide Complet</h3>
+    <p class="iw-card-sub">Stratégies, fiscalité, financement et gestion locative — tout pour réussir vos premiers investissements.</p>
+    <ul class="iw-card-features">
+      <li>12 chapitres approfondis</li>
+      <li>Fiscalité LMNP & SCI</li>
+      <li>5 stratégies d'investissement</li>
+      <li>Négociation bancaire</li>
+      <li>Gestion locative complète</li>
+      <li>Plan sur 24 mois</li>
+    </ul>
+    <span class="iw-price-old">39,99€</span>
+    <span class="iw-price">29,99€</span>
+    <a href="#" class="iw-card-cta-gold">Acheter ce guide →</a>
+  </div>
+
+  <!-- Livre 3 -->
+  <div class="iw-card">
+    <div class="iw-card-tier">Niveau Expert</div>
+    <h3 class="iw-card-title">Édition Premium</h3>
+    <p class="iw-card-sub">Maîtrise totale — LMP, marchand de biens, SCI avancée et construction d'empire patrimonial.</p>
+    <ul class="iw-card-features">
+      <li>21 chapitres experts</li>
+      <li>LMP & SCI à l'IS</li>
+      <li>Marchand de biens</li>
+      <li>Démembrement & transmission</li>
+      <li>Effet de levier avancé</li>
+      <li>Plan liberté financière 10 ans</li>
+    </ul>
+    <span class="iw-price-old">79,99€</span>
+    <span class="iw-price">59,99€</span>
+    <a href="#" class="iw-card-cta-outline">Acheter ce guide →</a>
+  </div>
+
+</div>
+```
+
+  </section>
+
+  <!-- PACK -->
+
+  <section class="iw-pack">
+    <div class="iw-pack-inner">
+      <div>
+        <p class="iw-pack-label">✦ Offre Exclusive</p>
+        <h3 class="iw-pack-title">Pack Intégral</h3>
+        <p class="iw-pack-desc">Les 3 guides réunis en un seul achat. De débutant à expert, sans interruption. La bibliothèque complète de l'investisseur immobilier ambitieux.</p>
+        <div class="iw-pack-items">
+          <span class="iw-pack-item">Les Bases</span>
+          <span class="iw-pack-item">Guide Complet</span>
+          <span class="iw-pack-item">Édition Premium</span>
+          <span class="iw-pack-item">Mises à jour incluses</span>
+        </div>
+      </div>
+      <div class="iw-pack-price-block">
+        <div class="iw-pack-was">99,97€</div>
+        <div class="iw-pack-saving">ÉCONOMISEZ 20€</div>
+        <span class="iw-pack-price">79€</span>
+        <a href="#" class="iw-btn-gold" style="white-space:nowrap;">Obtenir le Pack →</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- GUARANTEE -->
+
+  <section class="iw-guarantee">
+    <div class="iw-guarantee-inner">
+      <div class="iw-guarantee-icon">🛡️</div>
+      <h3 class="iw-guarantee-title">Garantie 14 jours<br>satisfait ou remboursé</h3>
+      <p class="iw-guarantee-text">Nous croyons en nos guides. Si vous n'êtes pas satisfait dans les 14 jours suivant votre achat, nous vous remboursons intégralement — sans question, sans délai.</p>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+
+  <section class="iw-faq" id="iw-faq">
+    <div class="iw-faq-inner">
+      <div class="iw-faq-header">
+        <p class="iw-section-label">Questions fréquentes</p>
+        <h2 class="iw-section-title">Vous avez des <em>questions ?</em></h2>
+      </div>
+      <div class="iw-faq-item">
+        <button class="iw-faq-q" onclick="iwToggle(this)">
+          Par quel guide commencer si je suis débutant ?
+          <span class="iw-faq-icon">+</span>
+        </button>
+        <div class="iw-faq-a"><div class="iw-faq-a-inner">Commencez par "Les Bases" pour acquérir le vocabulaire et les concepts fondamentaux. Si vous avez déjà des notions, le "Guide Complet" suffit pour démarrer directement. Le Pack Intégral reste la meilleure option rapport qualité/prix.</div></div>
+      </div>
+      <div class="iw-faq-item">
+        <button class="iw-faq-q" onclick="iwToggle(this)">
+          Faut-il déjà avoir de l'argent pour investir dans l'immobilier ?
+          <span class="iw-faq-icon">+</span>
+        </button>
+        <div class="iw-faq-a"><div class="iw-faq-a-inner">Non. L'un des grands avantages de l'immobilier est que les banques financent jusqu'à 90% du projet. Un apport de 10% est recommandé, mais nos guides expliquent aussi comment investir avec peu ou pas d'apport initial.</div></div>
+      </div>
+      <div class="iw-faq-item">
+        <button class="iw-faq-q" onclick="iwToggle(this)">
+          Sous quel format sont les guides ?
+          <span class="iw-faq-icon">+</span>
+        </button>
+        <div class="iw-faq-a"><div class="iw-faq-a-inner">Les guides sont au format PDF, téléchargeables immédiatement après l'achat. Lisibles sur ordinateur, tablette et smartphone. Aucun abonnement requis.</div></div>
+      </div>
+      <div class="iw-faq-item">
+        <button class="iw-faq-q" onclick="iwToggle(this)">
+          Les guides sont-ils adaptés au marché français ?
+          <span class="iw-faq-icon">+</span>
+        </button>
+        <div class="iw-faq-a"><div class="iw-faq-a-inner">Oui, 100%. La fiscalité (LMNP, SCI, déficit foncier), le cadre légal et les stratégies sont spécifiquement adaptés au marché immobilier français en 2026.</div></div>
+      </div>
+      <div class="iw-faq-item">
+        <button class="iw-faq-q" onclick="iwToggle(this)">
+          Y a-t-il une garantie de remboursement ?
+          <span class="iw-faq-icon">+</span>
+        </button>
+        <div class="iw-faq-a"><div class="iw-faq-a-inner">Oui. Satisfait ou remboursé sous 14 jours, sans question posée. Nous sommes convaincus de la valeur de nos guides et vous laissons le temps de le vérifier par vous-même.</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER CTA -->
+
+  <section class="iw-footer-cta">
+    <p class="iw-section-label">Commencez aujourd'hui</p>
+    <h2 class="iw-section-title">Votre <em>liberté financière</em><br>commence maintenant</h2>
+    <p>Chaque jour sans agir est un jour de plus à travailler pour quelqu'un d'autre.</p>
+    <a href="#iw-books" class="iw-btn-gold" style="font-size:1rem; padding:1.1rem 2.8rem;">Choisir mon guide →</a>
+  </section>
+
+  <!-- FOOTER -->
+
+  <footer class="iw-footer">
+    <a href="#" class="iw-logo" style="font-size:1.2rem;">Immo<span>Wealth</span></a>
+    <span class="iw-footer-copy">© 2026 ImmoWealth — Tous droits réservés</span>
+    <div class="iw-footer-links">
+      <a href="#">Mentions légales</a>
+      <a href="#">Confidentialité</a>
+      <a href="#">Contact</a>
+    </div>
+  </footer>
+
+</div>
+
+<script>
+function iwToggle(btn) {
+  var item = btn.parentElement;
+  var wasOpen = item.classList.contains('open');
+  document.querySelectorAll('.iw-faq-item').forEach(function(i){ i.classList.remove('open'); });
+  if (!wasOpen) item.classList.add('open');
+}
+</script>
